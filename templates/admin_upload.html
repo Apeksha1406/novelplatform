@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Novel | Admin</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        .upload-box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        label {
+            margin-top: 12px;
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        textarea,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        button {
+            background: #6a1b9a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #4a148c;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #2575fc;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="upload-box">
+    <h2>📤 Admin Upload Novel</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label for="title">Novel Title</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="desc">Novel Description</label>
+        <textarea id="desc" name="desc" required></textarea>
+
+        <label for="image">Cover Image</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+
+        <label for="pdf">Novel PDF</label>
+        <input type="file" id="pdf" name="pdf" accept="application/pdf" required>
+
+        <button type="submit">Upload Novel</button>
+    </form>
+
+    <div class="back">
+        <a href="/">⬅ Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

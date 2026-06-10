@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel & Comics Platform</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /* ✅ BACKGROUND IMAGE ADDED HERE */
+            background-image: url("{{ url_for('static', filename='images/peng.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(106, 27, 154, 0.9); /* slight transparency */
+            color: white;
+            padding: 20px;
+            position: relative;
+            text-align: center;
+        }
+
+        /* MENU BUTTON */
+        .menu-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: white;
+            color: #6a1b9a;
+            border: none;
+            padding: 10px 14px;
+            font-size: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* DROPDOWN MENU */
+        .menu-box {
+            display: none;
+            position: absolute;
+            top: 65px;
+            right: 25px;
+            background: white;
+            width: 220px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            z-index: 100;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .menu-box a button {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .user-btn { background: #2575fc; }
+        .admin-btn { background: #6a1b9a; }
+        .logout-btn { background: #e53935; }
+        .subscribe-btn { background: #ff9800; }
+
+        .login-section {
+            text-align: center;
+            margin: 60px 0;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+        }
+
+        p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Digital Novel & Comics Platform</h1>
+    <p>Read stories • Comics • Adventures</p>
+
+    <!-- MENU BUTTON -->
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <!-- MENU DROPDOWN -->
+    <div class="menu-box" id="menuBox">
+
+        {% if session.get("user") %}
+            <p>👤 {{ session.get("user") }}</p>
+
+            {% if not session.get("subscribed") %}
+                <a href="/subscribe">
+                    <button class="subscribe-btn">Subscribe Now 🔓</button>
+                </a>
+            {% endif %}
+
+            <a href="/user">
+                <button class="user-btn">User Page</button>
+            </a>
+
+            <a href="/logout">
+                <button class="logout-btn">Logout</button>
+            </a>
+
+        {% elif session.get("admin") %}
+            <p>🔐 Admin</p>
+
+            <a href="/dashboard">
+                <button class="admin-btn">Dashboard</button>
+            </a>
+
+            <a href="/admin/upload">
+                <button class="admin-btn">Upload Books</button>
+            </a>
+
+            <a href="/logout">
+                <button class="logout-btn">Logout</button>
+            </a>
+
+        {% else %}
+            <a href="/login">
+                <button class="user-btn">User Login</button>
+            </a>
+
+            <a href="/register">
+                <button class="user-btn">User Register</button>
+            </a>
+
+            <a href="/admin">
+                <button class="admin-btn">Admin Login</button>
+            </a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="login-section">
+    <h2>📖 Welcome to Novel Platform</h2>
+    <p>Explore amazing novels and comics online</p>
+</div>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById("menuBox");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.menu-btn')) {
+            const menu = document.getElementById("menuBox");
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

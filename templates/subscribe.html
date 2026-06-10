@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscribe & Unlock</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f6f8;
+            padding-top: 40px;
+        }
+        .box {
+            background: white;
+            width: 320px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        img {
+            width: 250px;
+            margin: 15px 0;
+        }
+        button {
+            padding: 12px 20px;
+            background: green;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Subscribe & Unlock</h2>
+    <p>Scan QR & Pay ₹1000</p>
+
+    <img src="{{ url_for('static', filename='qr_demo.png') }}">
+
+    <br><br>
+    <button onclick="paid()">I’ve Paid</button>
+</div>
+
+<script>
+function paid() {
+    alert("Payment Successful ✅");
+    window.location.href = "/payment-success";
+}
+</script>
+
+</body>
+</html>

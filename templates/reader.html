@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ book.title }} | Reader</title>
+
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background: #fafafa;
+            padding: 20px;
+        }
+
+        .reader-box {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .description {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #333;
+            text-align: center;
+        }
+
+        .pdf-preview {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        embed {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .subscribe-box {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff3cd;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .subscribe-box a {
+            background: #e53935;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .subscribe-box a:hover {
+            background: #c62828;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #2575fc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="reader-box">
+
+        <h2>📖 {{ book.title }}</h2>
+
+        <div class="description">
+            <p>{{ book.description }}</p>
+        </div>
+
+        <div class="pdf-preview">
+
+            {% if subscribed %}
+                <!-- FULL PDF -->
+                <embed src="{{ book.pdf }}" type="application/pdf" height="600px">
+
+            {% else %}
+                <!-- FREE PREVIEW -->
+                <p><b>📘 Free Preview (First pages only)</b></p>
+                <embed src="{{ book.pdf }}" type="application/pdf" height="300px">
+
+                <div class="subscribe-box">
+                    <p><b>Subscribe to unlock full book & download</b></p>
+                    <a href="/subscribe">Subscribe Now</a>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="back">
+            <a href="/user">← Back to Library</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

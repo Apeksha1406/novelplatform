@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .book-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .book-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .book-card h3 {
+            margin: 10px 0 5px;
+            color: #333;
+        }
+        .book-card p {
+            font-size: 14px;
+            color: #555;
+        }
+        .actions a {
+            display: block;
+            margin-top: 8px;
+            text-decoration: none;
+        }
+        .actions button {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            color: white;
+        }
+        .preview {
+            background: #9c27b0;
+        }
+        .read {
+            background: #2196f3;
+        }
+        .download {
+            background: #4caf50;
+        }
+        .subscribe {
+            background: #ff9800;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Welcome, {{ session.get('user') }}</h2>
+
+{% if not session.get('subscribed') %}
+<div style="text-align:center; margin:20px;">
+    <a href="/subscribe">
+        <button style="padding:10px 20px;background:#ff9800;color:white;border:none;border-radius:5px;">
+            Subscribe Now 🔓
+        </button>
+    </a>
+</div>
+{% endif %}
+
+<div class="books">
+{% for book in books %}
+    <div class="book-card">
+
+        <img src="{{ url_for('static', filename='uploads/images/' + book.image_file) }}">
+
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.description }}</p>
+
+        <div class="actions">
+
+            <!-- ✅ PREVIEW BUTTON (2 PAGES) -->
+            <a href="/preview/{{ book.id }}" target="_blank">
+                <button class="preview">📖 Preview (2 Pages)</button>
+            </a>
+
+            {% if session.subscribed %}
+                <!-- READ ONLINE -->
+                <a href="/book/{{ book.id }}" target="_blank">
+                    <button class="read">📘 Read Online</button>
+                </a>
+
+                <!-- DOWNLOAD -->
+                <a href="{{ url_for('static', filename='uploads/pdfs/' + book.pdf_file) }}" download>
+                    <button class="download">📥 Download PDF</button>
+                </a>
+            {% else %}
+                <!-- SUBSCRIBE -->
+                <a href="/subscribe">
+                    <button class="subscribe">⭐ Subscribe</button>
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+</body>
+</html>

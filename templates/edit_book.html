@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Book</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        .box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>✏️ Edit Book</h2>
+
+    <form method="post">
+        <label>Title</label>
+        <input type="text" name="title" value="{{ book.title }}" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="5" required>{{ book.description }}</textarea>
+
+        <button type="submit">Update Book</button>
+    </form>
+
+    <a href="/admin/books">⬅ Back</a>
+</div>
+
+</body>
+</html>
